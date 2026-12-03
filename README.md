@@ -69,3 +69,7 @@ Na etapa **Sua vontade**, escreva nomes simples de pratos, um por linha. O aplic
 Na **Revisão**, escolha a quantidade de pratos diferentes e marque quais deseja. Com seleção vazia, o aplicativo escolhe essa quantidade automaticamente. Com seleção manual, a quantidade marcada deve corresponder ao número solicitado. Três pratos em seis almoços aparecem duas vezes cada; com dias não divisíveis, as frequências diferem no máximo em um dia. A lista de compras soma todas as repetições.
 
 Uma escolha explícita mantém os pratos mesmo com preços ausentes ou orçamento insuficiente, exibindo as pendências. Trocar um prato no cardápio com variedade definida troca todas as suas ocorrências, preservando as frequências. Dieta, alergias, equipamentos, tempo e metas continuam obrigatórios. Configurações anteriores continuam válidas.
+
+## Mais opções com carne bovina
+
+A seleção inclui seis pratos com carne moída, três com coxão mole e três com alcatra nas preferências padrão. Há filtros por carne na revisão. Novos cortes têm correspondência própria de preço: coxão mole não usa o valor de coxão duro ou de carne moída; alcatra não usa o de alcatra suína, maminha ou picanha. Sem preço do corte, a compra fica pendente. As composições cruas de coxão mole (TACO 352) e miolo de alcatra (TACO 369) vêm da [TACO/Unicamp, tabela 1](https://nepa.unicamp.br/wp-content/uploads/sites/27/2023/10/taco_4_edicao_ampliada_e_revisada.pdf). As porções são ajustadas às mesmas metas; as receitas respeitam dieta, alergênicos, equipamentos e tempo.
