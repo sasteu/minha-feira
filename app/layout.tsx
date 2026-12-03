@@ -6,8 +6,8 @@ export const metadata: Metadata = {
   title: "Minha Feira · Cardápio e preços em Cascavel",
   description: "Planeje suas refeições por pessoas, dias, preferências e orçamento com preços de mercados de Cascavel.",
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: "/favicon.svg?v=2",
+    shortcut: "/favicon.svg?v=2",
   },
 };
 
