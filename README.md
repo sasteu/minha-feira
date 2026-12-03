@@ -61,3 +61,11 @@ npm run build
 `npm run dev` serve para desenvolvimento; use o iniciador para executar junto com OCR. Para gerar só a leitura: `.venv-ocr\Scripts\python.exe scripts/max_ocr/reader.py`. O resultado padrão fica em `outputs`, ao lado da pasta do projeto.
 
 O projeto não tem vínculo com os mercados. Materiais de terceiros mantêm seus direitos; imagens dos encartes não são distribuídas neste repositório. Licenças do código incorporado estão em `vendor/` e `scripts/vite/sites-vite-plugin.LICENSE`.
+
+## Pratos preferidos e repetições
+
+Na etapa **Sua vontade**, escreva nomes simples de pratos, um por linha. O aplicativo mostra a correspondência encontrada na base, inclusive batata salteada com mignon suíno. Pedidos não reconhecidos ou incompatíveis são avisados; não há geração livre por IA. O mignon suíno usa a referência USDA SR28, alimento 10060 (cru e sem gordura aparente); proteína também apresentada na [Embrapa, 2019, tabela 1](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1116205/1/final8892.pdf). Não é substituído por mignon bovino nem por bisteca.
+
+Na **Revisão**, escolha a quantidade de pratos diferentes e marque quais deseja. Com seleção vazia, o aplicativo escolhe essa quantidade automaticamente. Com seleção manual, a quantidade marcada deve corresponder ao número solicitado. Três pratos em seis almoços aparecem duas vezes cada; com dias não divisíveis, as frequências diferem no máximo em um dia. A lista de compras soma todas as repetições.
+
+Uma escolha explícita mantém os pratos mesmo com preços ausentes ou orçamento insuficiente, exibindo as pendências. Trocar um prato no cardápio com variedade definida troca todas as suas ocorrências, preservando as frequências. Dieta, alergias, equipamentos, tempo e metas continuam obrigatórios. Configurações anteriores continuam válidas.
