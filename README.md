@@ -1,0 +1,63 @@
+# 🛒 Minha Feira
+
+Planejamento de almoços e comparação de listas de compras com preços online de mercados de Cascavel (PR). Funciona no computador, com um servidor que você abre e fecha quando quiser.
+
+## Recursos
+
+- Cardápio por pessoas, dias, orçamento, preferências e despensa.
+- Estimativa de 50 g de proteína e 100 g de carboidratos por adulto por almoço, com tolerância de 10%.
+- Compras agrupadas por mercado e comparação de uma lista livre em `/lista`.
+- Catálogos públicos do Irani Tancredo Neves e Muffatão Cancelli.
+- Leitura local dos encartes do Max Tito Muffato (loja 87), com Python e OCR gratuito.
+
+Usa React, TypeScript, Vinext, Cloudflare Workers/D1 local, Python e RapidOCR. Não exige conta Cloudflare nem API de inteligência artificial para execução local.
+
+## Instalação no Windows
+
+Instale Node.js 22.13 ou mais recente, Python 3.11 ou mais recente e Git. No PowerShell, dentro da pasta do projeto:
+
+```powershell
+npm ci
+python -m venv .venv-ocr
+.venv-ocr\Scripts\python.exe -m pip install -r scripts/max_ocr/requirements.txt
+npm run build
+```
+
+Abra **Iniciar Minha Feira.cmd**. Ele prepara o banco, abre `http://127.0.0.1:5180` e inicia junto o leitor do Max. A primeira leitura pode demorar. Internet é necessária para consultar mercados e instalar dependências/modelos; o OCR executa no computador.
+
+Mantenha a janela aberta durante o uso. Para encerrar, feche a janela, pressione Ctrl+C ou abra **Fechar Minha Feira.cmd**. O iniciador encerra os processos daquela instância. Nada é agendado para iniciar com o Windows.
+
+Depois de alterar código, feche o servidor, execute `npm run build` e inicie novamente. O iniciador completo foi feito para Windows; não há iniciador equivalente para outros sistemas.
+
+## Preços e limites
+
+`GET /api/prices` consulta páginas e serviços públicos, sem login, com limite de coleta por instância. Falhas preservam os últimos preços com sua data. O catálogo é parcial: produtos ausentes ficam sem sugestão. Promoções identificadas sem condição adicional entram na comparação; valores de clube ou atacado não são assumidos como preço comum.
+
+O leitor do Max consulta a loja 87 e faz OCR com cache por imagem. O atualizador verifica pedidos periodicamente e repete a leitura quando solicitado ou depois de seis horas. Filtra origem, validade, identificação e confiança; descarta ambiguidades e condições identificadas. Preços entram como aproximados e podem conter erros. A importação manual com revisão permanece disponível.
+
+As amostras em `data/initial-prices.json` possuem data e podem estar antigas. Valores online podem diferir da loja física. Confira disponibilidade, validade e regras antes de comprar. O aplicativo não realiza compras e não inclui frete ou deslocamento. Alterações nos sites dos mercados podem exigir manutenção dos coletores.
+
+## Privacidade e segurança
+
+Esta distribuição contém código e amostras públicas. Não inclui o histórico do site de origem, credenciais de hospedagem, banco local, listas pessoais, encartes baixados ou logs.
+
+O servidor escuta apenas em `127.0.0.1`. `POST /api/max-feed` exige um token aleatório criado pelo iniciador a cada execução. Sem configuração válida, a escrita é recusada. O token é usado apenas pelo leitor local, fica em `.sites-runtime` e não vai ao navegador. Esse diretório é ignorado pelo Git. Não publique arquivos de execução.
+
+Esta versão foi preparada para uso local. Exposição na internet exige autenticação própria de usuários, limites de requisição e configuração de armazenamento. Não abra as portas no roteador. O token de importação não protege as rotas de leitura.
+
+Planos e preferências ficam no `localStorage` do navegador; preços do Max em `.wrangler/state`; logs e cache em `work`. Esses diretórios, arquivos de ambiente, dependências e `.venv-ocr` são ignorados pelo Git.
+
+Nutrientes são estimados com composição TACO/Unicamp e TBCA e peso cru comestível. Filtros de alergênicos não verificam rótulos ou contaminação cruzada. Porções infantis são proporcionais, sem meta nutricional infantil independente.
+
+## Desenvolvimento
+
+```powershell
+node --test scripts/test-*.mjs
+node node_modules/typescript/bin/tsc --noEmit
+.venv-ocr\Scripts\python.exe -m unittest discover -s scripts/max_ocr -p "test_*.py"
+npm run build
+```
+
+`npm run dev` serve para desenvolvimento; use o iniciador para executar junto com OCR. Para gerar só a leitura: `.venv-ocr\Scripts\python.exe scripts/max_ocr/reader.py`. O resultado padrão fica em `outputs`, ao lado da pasta do projeto.
+
+O projeto não tem vínculo com os mercados. Materiais de terceiros mantêm seus direitos; imagens dos encartes não são distribuídas neste repositório. Licenças do código incorporado estão em `vendor/` e `scripts/vite/sites-vite-plugin.LICENSE`.
